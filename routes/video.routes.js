@@ -15,6 +15,7 @@ const { protect } = require("../middleware/auth.middleware");
 const { isAdmin } = require("../middleware/admin.middleware");
 const { upload } = require("../middleware/upload.middleware");
 
+router.get("/videos", protect, isAdmin, getVideos);
 router.get("/trending", getTrendingVideos);
 router.get("/following", protect, getFollowingFeed);
 router.get("/", getVideos);
@@ -24,4 +25,3 @@ router.post("/comment/:id", protect, commentVideo);
 router.delete("/admin/delete/:id", protect, isAdmin, deleteVideo);
 
 module.exports = router;
-
